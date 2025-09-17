@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <title>Mini E-commerce Frontend</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <style>
+      body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+      header { display:flex; justify-content:space-between; align-items:center; }
+      .card { border:1px solid #ddd; padding:1rem; border-radius:8px; margin:1rem 0; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Mini E-commerce</h1>
+      <nav><a href="/">Home</a></nav>
+    </header>
+
+    <section class="card">
+      <h2>Services</h2>
+      <ul>
+        <li>User Service: <a href="http://localhost:5001/health" target="_blank">/health</a></li>
+        <li>Product Service: <a href="http://localhost:5002/health" target="_blank">/health</a></li>
+        <li>Order Service: <a href="http://localhost:5003/health" target="_blank">/health</a></li>
+        <li>Payment Service: <a href="http://localhost:5004/health" target="_blank">/health</a></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Quick demo</h2>
+      <p>Open the service health endpoints above (they run in containers when you start the compose stack).</p>
+    </section>
+  </body>
+</html>

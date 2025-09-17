@@ -1,0 +1,72 @@
+version: "3.8"
+services:
+  user-service:
+    build: ./user-service
+    ports:
+      - "5001:5000"
+    networks:
+      - ecommerce-net
+
+  product-service:
+    build: ./product-service
+    ports:
+      - "5002:5000"
+    networks:
+      - ecommerce-net
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "5003:5000"
+    networks:
+      - ecommerce-net
+
+  payment-service:
+    build: ./payment-service
+    ports:
+      - "5004:5000"
+    networks:
+      - ecommerce-net
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    networks:
+      - ecommerce-net
+    depends_on:
+      - user-service
+      - product-service
+      - order-service
+      - payment-service
+
+  mongodb:
+    image: mongo:6.0
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - ecommerce-net
+
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ecommerce
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - ecommerce-net
+
+volumes:
+  mongo-data:
+  mysql-data:
+
+networks:
+  ecommerce-net:
+    driver: bridge
